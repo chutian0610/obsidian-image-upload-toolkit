@@ -1,0 +1,28 @@
+src/uploader/imageTagProcessor.ts
+  s_6879764cbba870::t_47401d6b3ea016 19-21
+tests/unit/imageTagProcessor.test.ts
+  s_6879764cbba870::t_485675cf9438bb 140-157
+  s_6879764cbba870::t_08f5291b1009a5 127
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "7e98d09241a2c09e4a5b285deb330bf8061c3003",
+  "prompts": {},
+  "sessions": {
+    "s_6879764cbba870": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2645a-9a1a-7bd2-a9f4-afca019dfe85",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chumin.ct <chumin.ct@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_08f5291b1009a5": 15,
+    "t_47401d6b3ea016": 15,
+    "t_485675cf9438bb": 15,
+    "t_a9b76cf8977885": 15
+  }
+}
