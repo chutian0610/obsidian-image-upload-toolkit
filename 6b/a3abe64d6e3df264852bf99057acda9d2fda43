@@ -1,0 +1,28 @@
+src/uploader/uploaderUtils.ts
+  s_6879764cbba870::t_ae20df405b3ebb 54-61,76
+src/uploader/qiniu/kodoUploader.ts
+  s_6879764cbba870::t_ae20df405b3ebb 53
+tests/unit/kodoUploader.test.ts
+  s_6879764cbba870::t_ae20df405b3ebb 115-127
+tests/unit/uploaderUtils.test.ts
+  s_6879764cbba870::t_ae20df405b3ebb 155-163
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6ba3abe64d6e3df264852bf99057acda9d2fda43",
+  "prompts": {},
+  "sessions": {
+    "s_6879764cbba870": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2645a-9a1a-7bd2-a9f4-afca019dfe85",
+        "model": "zcode/GLM-5.3-Flash"
+      },
+      "human_author": "chumin.ct <chumin.ct@antgroup.com>"
+    }
+  },
+  "trace_turns": {
+    "t_ae20df405b3ebb": 9
+  }
+}
