@@ -16,7 +16,9 @@ export const WIKI_REGEX = /!\[\[([^\]|#]*\.(png|jpg|jpeg|gif|svg|webp|excalidraw
 export const PROPERTIES_REGEX = /^---\r?\n(?:[\s\S]*?\r?\n)?---\r?\n?/;
 
 function decodeMarkdownDestination(destination: string): string {
-    return destination.replace(/\\([()])/g, "$1");
+    return destination
+        .replace(/\\+([()])/g, "$1")
+        .replace(/%5C(?=%28|%29|[()])/gi, "");
 }
 
 const UPLOAD_CONCURRENCY = 5;

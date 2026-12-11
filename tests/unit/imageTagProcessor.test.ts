@@ -124,6 +124,7 @@ describe("ImageTagProcessor web image URLs", () => {
       filename: "blog09-metadata-recursion (1).png",
       contentType: "image/png",
     });
+    download.mockClear();
     const { processor, uploadedNames } = setup(source, {}, { uploadWebImages: true });
 
     await processor.process(ACTION_PUBLISH);
@@ -135,6 +136,24 @@ describe("ImageTagProcessor web image URLs", () => {
     expect(writeText).toHaveBeenCalledWith(
       "![612e913cc36b1f0b82d9ef81 blog09 metadata recursion (1)](https://cdn.example.com/blog09-metadata-recursion%20(1).png)",
     );
+  });
+
+  it("removes URL-encoded escape characters around parentheses", async () => {
+    const source =
+      "![](https://cdn.prod.website-files.com/5fe5c475cb3c75040200bfe6/612e913cc36b1f0b82d9ef81_blog09-metadata-recursion%20%5C\\(1%5C\\).png)";
+    const download = vi.spyOn(WebImageDownloader, "download").mockResolvedValue({
+      buffer: new ArrayBuffer(0),
+      filename: "blog09-metadata-recursion (1).png",
+      contentType: "image/png",
+    });
+    const { processor, uploadedNames } = setup(source, {}, { uploadWebImages: true });
+
+    await processor.process(ACTION_PUBLISH);
+
+    expect(download).toHaveBeenCalledWith(
+      "https://cdn.prod.website-files.com/5fe5c475cb3c75040200bfe6/612e913cc36b1f0b82d9ef81_blog09-metadata-recursion%20(1).png",
+    );
+    expect(uploadedNames).toEqual(["blog09-metadata-recursion (1).png"]);
   });
 });
 
